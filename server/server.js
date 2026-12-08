@@ -77,7 +77,7 @@ function normalizePhone(value) {
 
   const phone = raw.replace(/[ ()-]/g, '')
   
-  return /^\+[1-9]\d{7,14}$/.test(phone)
+  return /^\+[1-9]\d{7,14}$/.test(phone) ? phone : null
 }
 
 app.post("/api/register", async (req, res) => {

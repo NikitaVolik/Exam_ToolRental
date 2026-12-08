@@ -22,7 +22,7 @@ export default function HomePage({ user }) {
         <h2>Оборудования</h2>
         <div className="grid cols-2">
           {tools.map(([name, image]) => (
-            <article className="card stack">
+            <article className="card stack" key={name}>
               <img className="card-image" src={"/images/" + image} alt="" />
               <h3>{name}</h3>
               <a href={user ? "/new" : "/login?next=/new"}>Записаться</a>

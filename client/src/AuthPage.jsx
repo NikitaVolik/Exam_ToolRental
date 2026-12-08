@@ -15,8 +15,8 @@ const loginFields = [
 ]
 
 export default function AuthPage({ register = false }) {
-  const booking = new URLSearchParams(window.location.search).get('next')
-  const next = booking === '/new'
+  const next = new URLSearchParams(window.location.search).get('next')
+  const booking = next === '/new'
   const loginHref = booking ? '/login?next=/new' : '/login'
   const registerHref = booking ? '/register?next=/new' : '/register'
   const [form, setForm] = useState({
