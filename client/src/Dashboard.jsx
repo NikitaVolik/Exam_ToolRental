@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { statusLabel } from "./statuses.js";
+import ItemCard from "./ItemCard.jsx";
 
 export default function Dashboard({ user }) {
   const [items, setItems] = useState([])
@@ -35,13 +36,13 @@ export default function Dashboard({ user }) {
       )}
       <div className="grid cols-2">
         {items.map(item => (
-          <article key={item.id} className="card stack">
+          <ItemCard key={item.id} item={item}>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
             <p>Количество суток: {item.quantity}</p>
             <p>Дата аренды: {item.visit_date}</p>
             <p>Статус: {statusLabel(item.status)}</p>
-          </article>
+          </ItemCard>
         ))}
       </div>
     </>
